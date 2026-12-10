@@ -1,0 +1,10 @@
+{% extends "_auth_base.html" %}
+{% block title %}Configuración inicial{% endblock %}
+{% block form %}
+<h1>Configuración inicial</h1>
+<p class="small muted" style="margin:0">Crea la contraseña para entrar en la web. Después verás el token para los Atajos del iPhone.</p>
+<label class="field"><span>Contraseña</span><input type="password" name="password" autocomplete="new-password" minlength="8" autofocus required></label>
+<label class="field"><span>Repite la contraseña</span><input type="password" name="password2" autocomplete="new-password" minlength="8" required></label>
+{% if error %}<p class="error-msg">{{ error }}</p>{% endif %}
+<button class="btn btn-primary" type="submit">Crear y entrar</button>
+{% endblock %}

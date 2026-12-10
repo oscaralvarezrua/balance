@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block content %}
+<div class="title-row">
+  <h1>Cuentas</h1>
+  <div class="actions">
+    <button class="btn btn-ghost" type="button" id="btn-transfer">{{ icon('transfer') }}Transferencia</button>
+    <button class="btn btn-secondary" type="button" id="btn-nueva">{{ icon('plus') }}Nueva cuenta</button>
+  </div>
+</div>
+
+<div class="total-strip" id="totales"></div>
+<h2 class="hidden">Tus cuentas</h2>
+<div class="accounts" id="cuentas"></div>
+
+<dialog id="dlg-cuenta">
+  <form id="form-cuenta" method="dialog">
+    <h2 id="cuenta-titulo">Nueva cuenta</h2>
+    <label class="field"><span>Nombre</span><input name="nombre" required maxlength="80" placeholder="Cuenta nómina, Hucha, Broker…"></label>
+    <div class="field-row">
+      <label class="field"><span>Tipo</span><select name="tipo"></select></label>
+      <label class="field"><span>Color</span><input name="color" type="color" value="#1d5fd6"></label>
+    </div>
+    <label class="field"><span>Saldo inicial ({{ moneda }})</span><input name="saldo_inicial" inputmode="decimal" placeholder="0,00"></label>
+    <p class="small muted" style="margin:-8px 0 0">El saldo que tenía la cuenta antes del primer movimiento que registres.</p>
+    <label class="small" style="display:flex;gap:8px;align-items:center"><input type="checkbox" name="archivada"> Archivada (se oculta de filtros y totales)</label>
+    <label class="small" style="display:flex;gap:8px;align-items:center"><input type="checkbox" name="defecto"> Cuenta por defecto para Atajos y documentos</label>
+    <div class="foot">
+      <button class="btn btn-danger left hidden" type="button" id="cuenta-borrar">Borrar</button>
+      <button class="btn btn-secondary" value="cancel" formnovalidate>Cancelar</button>
+      <button class="btn btn-primary" type="submit">Guardar</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlg-transfer">
+  <form id="form-transfer" method="dialog">
+    <h2>Transferencia entre cuentas</h2>
+    <label class="field"><span>Importe ({{ moneda }})</span><input class="big-amount" name="importe" inputmode="decimal" required placeholder="0,00"></label>
+    <div class="field-row">
+      <label class="field"><span>Desde</span><select name="origen_id" required></select></label>
+      <label class="field"><span>Hacia</span><select name="destino_id" required></select></label>
+    </div>
+    <div class="field-row">
+      <label class="field"><span>Fecha</span><input name="fecha" type="date" required></label>
+      <label class="field"><span>Descripción</span><input name="descripcion" placeholder="Opcional"></label>
+    </div>
+    <div class="foot"><button class="btn btn-secondary" value="cancel" formnovalidate>Cancelar</button><button class="btn btn-primary" type="submit">Transferir</button></div>
+  </form>
+</dialog>
+{% endblock %}

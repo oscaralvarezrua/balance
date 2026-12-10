@@ -1,0 +1,7 @@
+{% extends "_auth_base.html" %}
+{% block form %}
+<h1>Entrar</h1>
+<label class="field"><span>Contraseña</span><input type="password" name="password" autocomplete="current-password" autofocus required></label>
+{% if error %}<p class="error-msg">{{ error }}</p>{% endif %}
+<button class="btn btn-primary" type="submit">Entrar</button>
+{% endblock %}

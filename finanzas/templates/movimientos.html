@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block content %}
+<div class="title-row">
+  <h1>Movimientos</h1>
+  <div class="actions">
+    <button class="btn btn-ghost" type="button" id="btn-transfer">{{ icon('transfer') }}Transferencia</button>
+    <a class="btn btn-ghost" id="btn-export" href="/api/web/export.csv">{{ icon('descargar') }}CSV</a>
+    <button class="btn btn-primary" type="button" data-nuevo-mov>{{ icon('plus') }}Añadir movimiento</button>
+  </div>
+</div>
+
+<div class="filters" role="group" aria-label="Filtros">
+  <input type="search" id="f-q" placeholder="Buscar…" aria-label="Buscar en la descripción">
+  <select id="f-anio" aria-label="Año"><option value="todos">Todos los años</option></select>
+  <select id="f-mes" aria-label="Mes"><option value="">Todos los meses</option></select>
+  <select id="f-tipo" aria-label="Tipo">
+    <option value="">Todos los tipos</option><option value="gasto">Gastos</option>
+    <option value="ingreso">Ingresos</option><option value="transferencia">Transferencias</option>
+  </select>
+  <select id="f-cuenta" aria-label="Cuenta"><option value="">Todas las cuentas</option></select>
+  <select id="f-categoria" aria-label="Categoría"><option value="">Todas las categorías</option></select>
+  <select id="f-revisar" aria-label="Estado"><option value="">Todos</option><option value="1">Por revisar</option></select>
+</div>
+
+<section class="card" aria-labelledby="h-lista">
+  <h2 id="h-lista" class="hidden">Listado</h2>
+  <div class="summary-line" id="resumen-lista"></div>
+  <div class="table-wrap">
+    <table class="data">
+      <thead><tr><th class="c-fecha">Fecha</th><th>Descripción</th><th class="c-cuenta">Cuenta</th><th class="num">Importe</th></tr></thead>
+      <tbody id="tabla"></tbody>
+    </table>
+  </div>
+  <div style="text-align:center;margin-top:16px"><button class="btn btn-secondary hidden" id="mas" type="button">Cargar más</button></div>
+</section>
+
+<dialog id="dlg-transfer">
+  <form id="form-transfer" method="dialog">
+    <h2>Transferencia entre cuentas</h2>
+    <p class="small muted" style="margin:0">Mueve dinero entre tus cuentas, por ejemplo a la de ahorro. No cuenta como gasto ni ingreso.</p>
+    <label class="field"><span>Importe ({{ moneda }})</span><input class="big-amount" name="importe" inputmode="decimal" required placeholder="0,00"></label>
+    <div class="field-row">
+      <label class="field"><span>Desde</span><select name="origen_id" required></select></label>
+      <label class="field"><span>Hacia</span><select name="destino_id" required></select></label>
+    </div>
+    <div class="field-row">
+      <label class="field"><span>Fecha</span><input name="fecha" type="date" required></label>
+      <label class="field"><span>Descripción</span><input name="descripcion" placeholder="Opcional"></label>
+    </div>
+    <div class="foot"><button class="btn btn-secondary" value="cancel" formnovalidate>Cancelar</button><button class="btn btn-primary" type="submit">Transferir</button></div>
+  </form>
+</dialog>
+{% endblock %}

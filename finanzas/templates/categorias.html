@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block content %}
+<div class="title-row">
+  <h1>Categorías</h1>
+  <span class="sub">Pon un presupuesto mensual a los gastos para seguirlo en el resumen.</span>
+  <div class="actions"><button class="btn btn-secondary" type="button" id="btn-nueva">{{ icon('plus') }}Nueva categoría</button></div>
+</div>
+
+<div class="grid">
+  <section class="card span-6" aria-labelledby="h-g"><div class="card-head"><h2 id="h-g">Gastos</h2><span class="right small muted" id="total-pres"></span></div><ul class="rows" id="cat-gasto"></ul></section>
+  <section class="card span-6" aria-labelledby="h-i"><div class="card-head"><h2 id="h-i">Ingresos</h2></div><ul class="rows" id="cat-ingreso"></ul></section>
+</div>
+
+<dialog id="dlg-cat">
+  <form id="form-cat" method="dialog">
+    <h2 id="cat-titulo">Nueva categoría</h2>
+    <div class="type-switch" role="radiogroup" aria-label="Tipo">
+      <input type="radio" name="tipo" id="c-gasto" value="gasto" checked><label for="c-gasto">Gasto</label>
+      <input type="radio" name="tipo" id="c-ingreso" value="ingreso"><label for="c-ingreso">Ingreso</label>
+    </div>
+    <div class="field-row">
+      <label class="field"><span>Nombre</span><input name="nombre" required maxlength="80"></label>
+      <label class="field"><span>Color</span><input name="color" type="color" value="#2a8798"></label>
+    </div>
+    <label class="field" id="campo-pres"><span>Presupuesto mensual ({{ moneda }})</span><input name="presupuesto" inputmode="decimal" placeholder="Sin presupuesto"></label>
+    <div class="foot">
+      <button class="btn btn-danger left hidden" type="button" id="cat-borrar">Borrar</button>
+      <button class="btn btn-secondary" value="cancel" formnovalidate>Cancelar</button>
+      <button class="btn btn-primary" type="submit">Guardar</button>
+    </div>
+  </form>
+</dialog>
+{% endblock %}

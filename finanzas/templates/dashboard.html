@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block content %}
+<div class="title-row">
+  <h1>Resumen</h1>
+  <span class="sub" id="periodo"></span>
+  <div class="actions">
+    <button class="btn btn-primary" type="button" data-nuevo-mov>{{ icon('plus') }}Añadir movimiento</button>
+  </div>
+</div>
+
+<div class="filters" role="group" aria-label="Filtros">
+  <select id="f-anio" aria-label="Año"></select>
+  <select id="f-mes" aria-label="Mes"><option value="">Todo el año</option></select>
+  <select id="f-cuenta" aria-label="Cuenta"><option value="">Todas las cuentas</option></select>
+  <select id="f-categoria" aria-label="Categoría"><option value="">Todas las categorías</option></select>
+</div>
+
+<div class="grid">
+  <section class="card span-12" aria-labelledby="h-evol">
+    <h2 id="h-evol" class="hidden">Evolución</h2>
+    <div class="kpi-tabs" role="tablist" aria-label="Métricas">
+      <button class="kpi-tab lead" role="tab" aria-selected="true" data-serie="ahorro">
+        <span class="label">Ahorro</span><span class="kpi-value" id="k-ahorro"><span class="skeleton">0000</span></span><span class="delta" id="d-ahorro">&nbsp;</span>
+      </button>
+      <button class="kpi-tab" role="tab" aria-selected="false" data-serie="ingresos">
+        <span class="label">Ingresos</span><span class="kpi-value" id="k-ingresos"><span class="skeleton">0000</span></span><span class="delta" id="d-ingresos">&nbsp;</span>
+      </button>
+      <button class="kpi-tab" role="tab" aria-selected="false" data-serie="gastos">
+        <span class="label">Gastos</span><span class="kpi-value" id="k-gastos"><span class="skeleton">0000</span></span><span class="delta" id="d-gastos">&nbsp;</span>
+      </button>
+      <button class="kpi-tab" role="tab" aria-selected="false" data-serie="saldo">
+        <span class="label">Saldo en cuentas</span><span class="kpi-value" id="k-saldo"><span class="skeleton">0000</span></span><span class="delta" id="d-saldo">&nbsp;</span>
+      </button>
+    </div>
+    <div class="card-head" style="margin-bottom:8px">
+      <span class="small muted" id="chart-caption"></span>
+      <div class="right legend" id="chart-legend"></div>
+    </div>
+    <div class="chart" id="chart-main"></div>
+  </section>
+
+  <section class="card span-7" aria-labelledby="h-cat">
+    <div class="card-head">
+      <h2 id="h-cat">Por categoría</h2>
+      <div class="right segmented" role="group" aria-label="Tipo">
+        <button type="button" aria-pressed="true" data-cat-tipo="gasto">Gastos</button>
+        <button type="button" aria-pressed="false" data-cat-tipo="ingreso">Ingresos</button>
+      </div>
+    </div>
+    <ul class="rows" id="lista-cat"></ul>
+  </section>
+
+  <section class="card span-5" aria-labelledby="h-cuentas">
+    <div class="card-head"><h2 id="h-cuentas">Cuentas</h2><a class="right btn-text" href="/cuentas">Gestionar</a></div>
+    <ul class="rows" id="lista-cuentas"></ul>
+  </section>
+
+  <section class="card span-7" aria-labelledby="h-pres">
+    <div class="card-head"><h2 id="h-pres">Presupuesto de <span id="pres-mes"></span></h2><a class="right btn-text" href="/categorias">Editar</a></div>
+    <ul class="rows" id="lista-pres"></ul>
+  </section>
+
+  <section class="card span-5" aria-labelledby="h-top">
+    <div class="card-head"><h2 id="h-top">Mayores gastos</h2><a class="right btn-text" id="ver-todos" href="/movimientos">Ver todos</a></div>
+    <ul class="rows" id="lista-top"></ul>
+  </section>
+</div>
+{% endblock %}

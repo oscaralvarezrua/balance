@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block content %}
+<div class="title-row">
+  <h1>Documentos</h1>
+  <span class="sub">{% if claude %}Análisis con Claude activado: PDF y fotos.{% else %}Análisis local: solo PDF con texto. Configura ANTHROPIC_API_KEY para analizar fotos.{% endif %}</span>
+</div>
+
+<div class="grid">
+  <section class="card span-12" aria-labelledby="h-subir">
+    <div class="card-head">
+      <h2 id="h-subir">Subir nómina, factura o ticket</h2>
+      <label class="right small muted" style="display:flex;gap:8px;align-items:center">Cuenta
+        <select id="doc-cuenta"><option value="">Por defecto</option></select></label>
+    </div>
+    <label class="drop" id="drop">
+      {{ icon('subir') }}
+      <b>Arrastra archivos aquí o pulsa para elegirlos</b>
+      <span class="small muted">PDF, JPG, PNG o WEBP · se crea el movimiento automáticamente</span>
+      <input type="file" id="archivos" accept="application/pdf,image/jpeg,image/png,image/webp" multiple class="hidden">
+    </label>
+  </section>
+
+  <section class="card span-12" aria-labelledby="h-docs">
+    <div class="card-head"><h2 id="h-docs">Historial</h2><span class="right small muted" id="docs-count"></span></div>
+    <ul class="rows" id="docs"></ul>
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,102 @@
+{% from "_icons.html" import icon, brand %}
+{% set nav = [
+  ('dashboard', '/', 'resumen', 'Resumen'),
+  ('movimientos', '/movimientos', 'movimientos', 'Movimientos'),
+  ('cuentas', '/cuentas', 'cuentas', 'Cuentas'),
+  ('categorias', '/categorias', 'categorias', 'Categorías'),
+  ('documentos', '/documentos', 'documentos', 'Documentos'),
+] %}
+{% set titulos = {'dashboard': 'Resumen', 'movimientos': 'Movimientos', 'cuentas': 'Cuentas', 'categorias': 'Categorías', 'documentos': 'Documentos', 'ajustes': 'Ajustes'} %}
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{ titulos.get(pagina, 'Finanzas') }} · Finanzas</title>
+  <meta name="theme-color" content="#f3f5f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Finanzas">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="{{ url_for('static', filename='icon.svg') }}" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="{{ url_for('static', filename='icon.svg') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+</head>
+<body data-page="{{ pagina }}" data-moneda="{{ moneda }}">
+  <nav class="rail" aria-label="Principal">
+    <a class="brand" href="/" aria-label="Finanzas, inicio">{{ brand() }}</a>
+    {% for key, href, ic, label in nav %}
+      <a class="nav" href="{{ href }}" {% if pagina == key %}aria-current="page"{% endif %} aria-label="{{ label }}">{{ icon(ic) }}<span class="tip">{{ label }}</span></a>
+    {% endfor %}
+    <div class="spacer"></div>
+    <a class="nav" href="/ajustes" {% if pagina == 'ajustes' %}aria-current="page"{% endif %} aria-label="Ajustes">{{ icon('ajustes') }}<span class="tip">Ajustes</span></a>
+    <a class="nav" href="/logout" aria-label="Cerrar sesión">{{ icon('salir') }}<span class="tip">Cerrar sesión</span></a>
+  </nav>
+
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Finanzas, inicio">{{ brand() }}</a>
+    <span class="t">{{ titulos.get(pagina, 'Finanzas') }}</span>
+    <button class="btn btn-primary" type="button" data-nuevo-mov>{{ icon('plus') }}Añadir</button>
+  </header>
+
+  <main class="main">
+    {% block content %}{% endblock %}
+  </main>
+
+  <nav class="tabbar" aria-label="Principal">
+    <a href="/" {% if pagina == 'dashboard' %}aria-current="page"{% endif %}>{{ icon('resumen') }}Resumen</a>
+    <a href="/movimientos" {% if pagina == 'movimientos' %}aria-current="page"{% endif %}>{{ icon('movimientos') }}Movimientos</a>
+    <a href="/documentos" {% if pagina == 'documentos' %}aria-current="page"{% endif %}>{{ icon('documentos') }}Subir</a>
+    <a href="/cuentas" {% if pagina == 'cuentas' %}aria-current="page"{% endif %}>{{ icon('cuentas') }}Cuentas</a>
+    <button type="button" data-abrir-mas {% if pagina in ('categorias', 'ajustes') %}aria-current="page"{% endif %}>{{ icon('mas') }}Más</button>
+  </nav>
+
+  <dialog id="dlg-mas">
+    <form method="dialog">
+      <h2>Más</h2>
+      <ul class="rows">
+        <li><span class="tile sm">C</span><a class="name" href="/categorias"><b>Categorías y presupuestos</b></a><span></span></li>
+        <li><span class="tile sm">A</span><a class="name" href="/ajustes"><b>Ajustes y Atajos del iPhone</b></a><span></span></li>
+        <li><span class="tile sm">S</span><a class="name" href="/logout"><b>Cerrar sesión</b></a><span></span></li>
+      </ul>
+      <div class="foot"><button class="btn btn-secondary" value="cancel">Cerrar</button></div>
+    </form>
+  </dialog>
+
+  {# Diálogo compartido para crear/editar movimientos #}
+  <dialog id="dlg-mov">
+    <form id="form-mov" method="dialog">
+      <h2 id="mov-titulo">Nuevo movimiento</h2>
+      <div class="type-switch" role="radiogroup" aria-label="Tipo">
+        <input type="radio" name="tipo" id="t-gasto" value="gasto" checked><label for="t-gasto">Gasto</label>
+        <input type="radio" name="tipo" id="t-ingreso" value="ingreso"><label for="t-ingreso">Ingreso</label>
+      </div>
+      <label class="field"><span>Importe ({{ moneda }})</span>
+        <input class="big-amount" name="importe" type="text" inputmode="decimal" autocomplete="off" required placeholder="0,00"></label>
+      <label class="field"><span>Descripción</span><input name="descripcion" type="text" maxlength="255" placeholder="Compra semanal, nómina…"></label>
+      <div class="field-row">
+        <label class="field"><span>Categoría</span><select name="categoria_id"></select></label>
+        <label class="field"><span>Cuenta</span><select name="cuenta_id"></select></label>
+      </div>
+      <div class="field-row">
+        <label class="field"><span>Fecha</span><input name="fecha" type="date" required></label>
+        <label class="field"><span>Notas</span><input name="notas" type="text" placeholder="Opcional"></label>
+      </div>
+      <p class="small muted hidden" id="mov-doc"></p>
+      <div class="foot">
+        <button class="btn btn-danger left hidden" type="button" id="mov-borrar">Borrar</button>
+        <button class="btn btn-secondary" value="cancel" formnovalidate>Cancelar</button>
+        <button class="btn btn-primary" type="submit" id="mov-guardar">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

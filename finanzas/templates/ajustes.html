@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="title-row"><h1>Ajustes</h1></div>
+
+<div class="settings">
+  <section class="set-row" aria-labelledby="h-token">
+    <div>
+      <h2 id="h-token">Token para los Atajos del iPhone</h2>
+      <p>Los Atajos se identifican con este token en la cabecera <b>Authorization</b>. Solo se muestra una vez: cópialo y guárdalo en el Atajo.</p>
+    </div>
+    <div class="panel">
+      {% if token %}
+        <div class="notice">Token nuevo. Cópialo ahora: no se volverá a mostrar.</div>
+        <div class="copy-line"><div class="code" id="token">{{ token }}</div><button class="btn btn-secondary" type="button" data-copiar="#token">Copiar</button></div>
+      {% else %}
+        <div class="copy-line"><div class="code" id="token">{{ token_hint or 'Sin token' }}</div></div>
+      {% endif %}
+      <div><button class="btn btn-ghost" type="button" id="btn-token">Generar token nuevo</button></div>
+      <p class="small muted" style="margin:0">Generar uno nuevo invalida el anterior en todos los Atajos.</p>
+    </div>
+  </section>
+
+  <section class="set-row" aria-labelledby="h-atajos">
+    <div>
+      <h2 id="h-atajos">Cómo crear los Atajos</h2>
+      <p>En la app Atajos crea un atajo nuevo con la acción <b>Obtener contenido de URL</b>. La guía completa está en <b>docs/atajos-iphone.md</b>.</p>
+    </div>
+    <div class="panel">
+      <div class="field"><span>Añadir gasto o ingreso</span>
+<div class="code">POST {{ base_url }}/api/v1/movimientos
+Authorization: Bearer &lt;tu token&gt;
+JSON: {"importe": "12,50", "tipo": "gasto",
+       "categoria": "Supermercado", "descripcion": "Mercadona",
+       "cuenta": "Cuenta corriente"}</div></div>
+      <div class="field"><span>Subir nómina, factura o foto de un ticket</span>
+<div class="code">POST {{ base_url }}/api/v1/documentos
+Authorization: Bearer &lt;tu token&gt;
+Formulario: archivo = (el PDF o la foto en JPEG)</div></div>
+      <div class="field"><span>Ver el resumen del mes</span>
+<div class="code">GET {{ base_url }}/api/v1/resumen</div></div>
+      <ol class="steps">
+        <li>Pregunta el importe con <b>Pedir entrada</b> (tipo Número).</li>
+        <li>Elige la categoría con <b>Elegir de la lista</b> (puedes cargarla de <code>/api/v1/categorias?tipo=gasto</code>).</li>
+        <li><b>Obtener contenido de URL</b>: método POST, cabecera Authorization y cuerpo JSON.</li>
+        <li><b>Mostrar notificación</b> con el valor <i>mensaje</i> del diccionario de respuesta.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="set-row" aria-labelledby="h-analisis">
+    <div>
+      <h2 id="h-analisis">Análisis de documentos</h2>
+      <p>Con una clave de la API de Claude se leen PDFs y fotos y se extraen tipo, importe, fecha y categoría. Sin clave se analizan en local los PDF que tienen texto.</p>
+    </div>
+    <div class="panel">
+      {% if claude %}
+        <div><span class="pill ok">Activado</span> <span class="small muted">Modelo {{ modelo }}</span></div>
+      {% else %}
+        <div><span class="pill neutral">Solo análisis local</span></div>
+        <p class="small muted" style="margin:0">Añade <code>ANTHROPIC_API_KEY=…</code> al archivo <code>.env</code> y reinicia el servicio para activarlo.</p>
+      {% endif %}
+    </div>
+  </section>
+
+  <section class="set-row" aria-labelledby="h-pass">
+    <div><h2 id="h-pass">Contraseña</h2><p>La contraseña para entrar en la web.</p></div>
+    <form class="panel" id="form-pass">
+      <label class="field"><span>Contraseña actual</span><input type="password" name="actual" autocomplete="current-password" required></label>
+      <label class="field"><span>Nueva contraseña</span><input type="password" name="nueva" autocomplete="new-password" minlength="8" required></label>
+      <div><button class="btn btn-primary" type="submit">Cambiar contraseña</button></div>
+    </form>
+  </section>
+
+  <section class="set-row" aria-labelledby="h-datos">
+    <div><h2 id="h-datos">Tus datos</h2><p>Todo se guarda en la Raspberry Pi, en la carpeta configurada en <code>FINANZAS_DATA_DIR</code>.</p></div>
+    <div class="panel">
+      <div><a class="btn btn-secondary" href="/api/web/export.csv?anio=todos">Exportar todos los movimientos (CSV)</a></div>
+      <p class="small muted" style="margin:0">Copia de seguridad de la base de datos: <code>flask --app wsgi backup</code> (el instalador la programa cada noche).</p>
+    </div>
+  </section>
+</div>
+{% endblock %}
