@@ -3,7 +3,10 @@
 App web para gestionar tu dinero en casa, en una Raspberry Pi: ingresos, gastos, ahorros, varias cuentas, categorías con presupuesto mensual, y subida de nóminas y facturas que se analizan solas. Pensada para usarla desde el ordenador y desde el iPhone (también con Atajos).
 
 - **Backend:** Python 3.11+ · Flask · SQLite (un único archivo, fácil de copiar).
-- **Interfaz:** HTML + JS sin compilación, gráficos SVG propios, modo claro/oscuro, adaptada al móvil (se puede añadir a la pantalla de inicio).
+- **Interfaz:** HTML + JS sin compilación, gráficos SVG propios, adaptada al móvil (se puede añadir a la pantalla de inicio).
+  Paleta gris claro y verde neón (sobre `#aff23c #587b7f #393e41 #1e2019 #e2dadb`): blanco crudo en el tema claro, casi negro en el oscuro
+  (sigue al sistema). Todos los colores son variables CSS al principio de `finanzas/static/css/app.css`; los gráficos las leen de ahí,
+  así que cambiar la paleta es cambiar ese bloque.
 - **Análisis de documentos:** con Claude (PDFs y fotos) si configuras una clave; sin clave, análisis local de PDFs con texto.
 
 ## Qué tiene

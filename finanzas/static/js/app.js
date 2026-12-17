@@ -25,7 +25,7 @@
   const fechaCorta = (iso) => { const [y, m, d] = iso.split('-').map(Number); return `${d} ${MES_C[m - 1]}${y !== new Date().getFullYear() ? ' ' + y : ''}`; };
   const hoyISO = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); };
   const inicial = (n) => { const w = String(n || '?').trim().split(/\s+/); return (w[0][0] + (w[1] && w[1].length > 2 ? w[1][0] : '')).toUpperCase(); };
-  const tile = (color, nombre, sm = false) => `<span class="tile${sm ? ' sm' : ''}" style="--c:${esc(color || '#5c6064')}" aria-hidden="true">${esc(inicial(nombre))}</span>`;
+  const tile = (color, nombre, sm = false) => `<span class="tile${sm ? ' sm' : ''}" style="--c:${esc(color || '#8a8778')}" aria-hidden="true">${esc(inicial(nombre))}</span>`;
   const qs = (o) => new URLSearchParams(Object.entries(o).filter(([, v]) => v !== '' && v != null)).toString();
 
   function toast(msg, error = false) {
@@ -229,7 +229,8 @@
         $('#chart-caption').textContent = `Saldo a final de cada mes de ${anio}`;
         const vals = datos.saldo;
         if (vals.every((v) => v == null)) { el.innerHTML = '<p class="empty">Este año todavía no ha empezado.</p>'; return; }
-        Charts.line(el, { labels, series: [{ name: 'Saldo', values: vals }], format: fmt, height: 240, endLabel: true });
+        const trazo = getComputedStyle(el).getPropertyValue('--chart-line').trim() || undefined;
+        Charts.line(el, { labels, series: [{ name: 'Saldo', values: vals, colour: trazo }], format: fmt, height: 240, endLabel: true });
       }
     }
 
@@ -321,7 +322,7 @@
         const marcas = [m.revisar ? '<span class="pill warn">Revisar</span>' : '', m.origen === 'atajo' ? '<span class="pill neutral">iPhone</span>' : '', m.documento_id ? '<span class="pill accent">Documento</span>' : ''].join(' ');
         return `<tr data-i="${i}">
           <td class="c-fecha num">${fechaCorta(m.fecha)}</td>
-          <td><div class="desc-cell">${tile(esT ? '#5c6064' : m.categoria?.color, nombre)}<div class="txt"><b>${esc(m.descripcion || nombre)}</b>
+          <td><div class="desc-cell">${tile(esT ? '#8a8778' : m.categoria?.color, nombre)}<div class="txt"><b>${esc(m.descripcion || nombre)}</b>
             <small>${esc(nombre)}<span class="mobile-only"> · ${fechaCorta(m.fecha)}</span> ${marcas}</small></div></div></td>
           <td class="c-cuenta"><span class="chip" style="--c:${esc(m.cuenta.color)}">${esc(m.cuenta.nombre)}</span></td>
           <td class="num"><span class="amount money ${m.importe > 0 ? 'in' : ''}">${esT ? signed(m.importe) : signed(m.importe, m.tipo)}</span></td></tr>`;
@@ -370,7 +371,7 @@
       actual = c;
       $('#cuenta-titulo').textContent = c ? 'Editar cuenta' : 'Nueva cuenta';
       opciones(f.tipo, Object.entries(META.tipos_cuenta), { valor: c?.tipo || 'corriente' });
-      f.nombre.value = c?.nombre || ''; f.color.value = c?.color || '#1d5fd6';
+      f.nombre.value = c?.nombre || ''; f.color.value = c?.color || '#6fa50f';
       f.saldo_inicial.value = c ? String(c.saldo_inicial).replace('.', ',') : '';
       f.archivada.checked = !!c?.archivada; f.defecto.checked = !!c && META.cuenta_defecto === c.id;
       $('#cuenta-borrar').classList.toggle('hidden', !c);
@@ -418,7 +419,7 @@
     function abrir(c = null) {
       actual = c;
       $('#cat-titulo').textContent = c ? 'Editar categoría' : 'Nueva categoría';
-      f.tipo.value = c?.tipo || 'gasto'; f.nombre.value = c?.nombre || ''; f.color.value = c?.color || '#2a8798';
+      f.tipo.value = c?.tipo || 'gasto'; f.nombre.value = c?.nombre || ''; f.color.value = c?.color || '#2a7f7a';
       f.presupuesto.value = c?.presupuesto ? String(c.presupuesto).replace('.', ',') : '';
       $('#cat-borrar').classList.toggle('hidden', !c); togglePres(); dlg.showModal();
     }
@@ -454,7 +455,7 @@
         const [cls, txt] = ESTADO[d.estado] || ESTADO.pendiente;
         const m = d.movimiento;
         const detalle = m ? `${esc(m.descripcion)} · ${fechaCorta(m.fecha)}` : esc(d.error || '');
-        return `<li data-i="${i}">${tile(d.mime === 'application/pdf' ? '#c41c29' : '#2a8798', d.mime === 'application/pdf' ? 'PDF' : 'Imagen')}
+        return `<li data-i="${i}">${tile(d.mime === 'application/pdf' ? '#b4402d' : '#2a7f7a', d.mime === 'application/pdf' ? 'PDF' : 'Imagen')}
           <span class="name"><b>${esc(d.nombre)}</b><small>${detalle}</small>
             <small style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;align-items:center"><span class="pill ${cls}">${txt}</span>
             ${m?.revisar ? '<span class="pill warn">Revisa el importe</span>' : ''}

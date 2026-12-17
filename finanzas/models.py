@@ -31,7 +31,7 @@ class Cuenta(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     nombre = db.Column(db.String(80), unique=True, nullable=False)
     tipo = db.Column(db.String(20), nullable=False, default="corriente")
-    color = db.Column(db.String(9), nullable=False, default="#1d5fd6")
+    color = db.Column(db.String(9), nullable=False, default="#6fa50f")
     icono = db.Column(db.String(8), nullable=False, default="")
     saldo_inicial_cents = db.Column(db.Integer, nullable=False, default=0)
     archivada = db.Column(db.Boolean, nullable=False, default=False)
@@ -59,7 +59,7 @@ class Categoria(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     nombre = db.Column(db.String(80), nullable=False)
     tipo = db.Column(db.String(10), nullable=False)  # ingreso | gasto
-    color = db.Column(db.String(9), nullable=False, default="#64748b")
+    color = db.Column(db.String(9), nullable=False, default="#8a8778")
     icono = db.Column(db.String(8), nullable=False, default="")
     presupuesto_cents = db.Column(db.Integer, nullable=True)  # presupuesto mensual (solo gastos)
 

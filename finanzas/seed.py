@@ -2,37 +2,37 @@
 from .models import Categoria, Cuenta, db
 
 CUENTAS = [
-    ("Cuenta corriente", "corriente", "#1d5fd6"),
-    ("Ahorro", "ahorro", "#2f7a45"),
-    ("Efectivo", "efectivo", "#b45309"),
+    ("Cuenta corriente", "corriente", "#2a7f7a"),
+    ("Ahorro", "ahorro", "#6fa50f"),
+    ("Efectivo", "efectivo", "#c08425"),
 ]
 
 GASTOS = [
-    ("Vivienda", "#2a8798"),
-    ("Supermercado", "#22c55e"),
-    ("Restaurantes", "#f97316"),
-    ("Transporte", "#0ea5e9"),
-    ("Suministros", "#eab308"),
-    ("Salud", "#ef4444"),
-    ("Ocio", "#ec4899"),
-    ("Ropa", "#be185d"),
-    ("Suscripciones", "#14b8a6"),
-    ("Viajes", "#3b82f6"),
+    ("Vivienda", "#2a7f7a"),
+    ("Supermercado", "#6fa50f"),
+    ("Restaurantes", "#d1711f"),
+    ("Transporte", "#3b7fa8"),
+    ("Suministros", "#c09320"),
+    ("Salud", "#c0453a"),
+    ("Ocio", "#b2558f"),
+    ("Ropa", "#8f4a7d"),
+    ("Suscripciones", "#2f8f7b"),
+    ("Viajes", "#4a72c4"),
     ("Educación", "#4d7c0f"),
-    ("Regalos", "#f43f5e"),
-    ("Impuestos", "#78716c"),
-    ("Seguros", "#0891b2"),
-    ("Mascotas", "#d97706"),
-    ("Otros gastos", "#64748b"),
+    ("Regalos", "#cf5a5a"),
+    ("Impuestos", "#7d7a68"),
+    ("Seguros", "#2e7f95"),
+    ("Mascotas", "#b57b2a"),
+    ("Otros gastos", "#8a8778"),
 ]
 
 INGRESOS = [
-    ("Nómina", "#10b981"),
-    ("Freelance", "#06b6d4"),
-    ("Intereses y dividendos", "#84cc16"),
-    ("Reembolsos", "#a3a3a3"),
-    ("Regalos recibidos", "#f472b6"),
-    ("Otros ingresos", "#22d3ee"),
+    ("Nómina", "#5c9b0e"),
+    ("Freelance", "#2f8f7b"),
+    ("Intereses y dividendos", "#8bbd20"),
+    ("Reembolsos", "#9a9788"),
+    ("Regalos recibidos", "#b2558f"),
+    ("Otros ingresos", "#3b8fa0"),
 ]
 
 

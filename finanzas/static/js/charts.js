@@ -339,7 +339,7 @@
   function diverging(el, { labels, up, down, values, above = 'Above', below = 'Below', mark = [], markLabel = null, markSide = 'below', partial = null, format = fmt.int, tickFormat = null, height = 200, annotations, reference, xAt = null, legend = null }) {
     if (values) { up = values.map((v) => Math.max(0, v || 0)); down = values.map((v) => Math.max(0, -(v || 0))); }
     up = up || labels.map(() => 0); down = down || labels.map(() => 0);
-    const st = { above: { fill: css(el, '--chart-1', '#2f6fdf') }, below: { fill: css(el, '--chart-muted', '#c9c9c9') }, mark: { fill: css(el, '--chart-mark', css(el, '--ink', '#111')) } };
+    const st = { above: { fill: css(el, '--chart-1', '#2f6fdf') }, below: { fill: css(el, '--chart-down', css(el, '--chart-muted', '#c9c9c9')) }, mark: { fill: css(el, '--chart-mark', css(el, '--ink', '#111')) } };
     const marked = (i, side) => mark.includes(i) && (markSide === 'both' || markSide === side);
     const tick = (v) => (v > 0 ? '+' : v < 0 ? MINUS : '') + (tickFormat || format)(Math.abs(v));
     const draw = () => {
@@ -614,6 +614,19 @@
     if (compareLabel && rows.some((r) => minutes(r.compare) != null)) items.push({ label: compareLabel, w: 8, draw: (sw) => tick(sw, 4, 6) });
     return { get svg() { return el.querySelector(':scope > svg'); }, legend: legendEl(items, legend) };
   }
-  function watch(el, draw) { if (!('ResizeObserver' in window)) return; let w = el.clientWidth; new ResizeObserver(() => { if (Math.abs(el.clientWidth - w) > 4) { w = el.clientWidth; draw(); } }).observe(el); }
+  function watch(el, draw) {
+    // Los colores se leen de las variables CSS al dibujar y quedan fijados en los atributos del SVG.
+    // Si el sistema cambia de claro a oscuro hay que repintar, o el gráfico se queda con la paleta
+    // anterior (rejilla clara sobre fondo oscuro). El elemento se reutiliza al refiltrar, así que se
+    // sustituye el oyente en vez de añadir otro.
+    const mq = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
+    if (mq && mq.addEventListener) {
+      if (el._repintar) mq.removeEventListener('change', el._repintar);
+      el._repintar = () => draw();
+      mq.addEventListener('change', el._repintar);
+    }
+    if (!('ResizeObserver' in window)) return;
+    let w = el.clientWidth; new ResizeObserver(() => { if (Math.abs(el.clientWidth - w) > 4) { w = el.clientWidth; draw(); } }).observe(el);
+  }
   window.Charts = { line, bars, diverging, ring, barList, plan, bullet, timeline, matrix, timeStrip, ticks, fmt };
 })();
